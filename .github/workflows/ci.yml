@@ -11,13 +11,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download my code onto the VM
+      - name: Download my code
         uses: actions/checkout@v4
 
-      - name: Install Python 3.13
+      - name: Install Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
-      - name: Run my Python file
+      - name: Run Python file
         run: python main.py
+
+      - name: Build Docker image
+        run: docker build -t my-app:latest .
+
+      - name: Run Docker container
+        run: docker run my-app:latest
